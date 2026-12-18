@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Restaurant Management{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'foods/style.css' %}">
+</head>
+<body>
+        <div class="navbar">
+            <h2>Restaurant Management</h2>
+            <nav>
+                <a href="{% url 'food_list' %}">Home</a>
+                <a href="{% url 'food_create' %}">Add Food</a>
+            </nav>
+        </div>
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+</html>
